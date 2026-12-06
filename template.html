@@ -1,0 +1,593 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="analysis-date" content="2026-12-05"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="برگه صبح اهداف"><link rel="apple-touch-icon" href="icon-180.png"><title>برگه صبح · شرکت صنعت و معدن اهداف</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+/* Layout (Fundbase-style): fixed right sidebar menu → heat strip of weekly changes + summary card → question cards → sections. Light, white cards, thin borders, coloured keywords. */
+:root{
+  --bg:#ffffff; --page:#f6f8fb; --panel:#ffffff; --soft:#f3f6fb; --ink:#1b2330; --ink2:#4b5565; --ink3:#8a93a3; --line:#e4e8ef;
+  --pri:#1f4fb3; --pri-soft:#e8eefb; --navy:#0f1d3a; --grn:#16a34a; --grn-soft:#e7f6ec; --org:#ea6a12; --org-soft:#fdf0e6; --ylw:#c98a00; --ylw-soft:#fdf6e1; --cyan:#0e8fbf; --cyan-soft:#e5f4fa;
+  --up:#16a34a; --down:#d92d20; --warn:#c2660a;
+  --tile-r:#d93a3a; --tile-g:#2fc46a; --tile-n:#64748b; --tile-n0:#9aa5b5; --tile-ink:#ffffff;
+  --gold:#a8790c; --gold-soft:#f6edd5; --plate:#ffffff;
+  --f-body:"Vazirmatn",Tahoma,"Segoe UI",sans-serif; --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1420; --page:#0b1019; --panel:#141c2a; --soft:#182233; --ink:#e8edf5; --ink2:#b4bfcf; --ink3:#7f8ba0; --line:#243045;
+  --pri:#6c94f0; --pri-soft:#1a2747; --navy:#e8edf5; --grn:#45cf7c; --grn-soft:#14301f; --org:#f59a52; --org-soft:#33231a; --ylw:#e8b43a; --ylw-soft:#302816; --cyan:#4cc0e8; --cyan-soft:#132c38;
+  --up:#45cf7c; --down:#f2786d; --warn:#f2a65a; --tile-r:#c23a3a; --tile-g:#22a85a; --tile-n:#4a566b; --tile-n0:#3a4558;
+  --gold:#e1b44d; --gold-soft:#33291a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1420; --page:#0b1019; --panel:#141c2a; --soft:#182233; --ink:#e8edf5; --ink2:#b4bfcf; --ink3:#7f8ba0; --line:#243045;
+  --pri:#6c94f0; --pri-soft:#1a2747; --navy:#e8edf5; --grn:#45cf7c; --grn-soft:#14301f; --org:#f59a52; --org-soft:#33231a; --ylw:#e8b43a; --ylw-soft:#302816; --cyan:#4cc0e8; --cyan-soft:#132c38;
+  --up:#45cf7c; --down:#f2786d; --warn:#f2a65a; --tile-r:#c23a3a; --tile-g:#22a85a; --tile-n:#4a566b; --tile-n0:#3a4558;
+  --gold:#e1b44d; --gold-soft:#33291a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{background:var(--page);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.75;direction:rtl}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+a{color:inherit}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+/* sidebar (right in RTL) */
+aside{background:var(--bg);border-inline-end:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;padding:14px 12px 20px;padding-right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--plate);border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px}
+.brand img{display:block;width:100%;max-width:190px;height:auto}
+.brand span{font-size:11.5px;color:#4b5565;font-weight:600}
+.mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#f2c14e,#c9921a);display:grid;place-items:center;color:#3a2a00;font-weight:800;font-size:13px}
+.navg{display:flex;flex-direction:column;gap:2px}
+.navg h4{margin:0 0 4px;font-size:11.5px;color:var(--ink3);font-weight:700;padding-inline:8px}
+.navg a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;color:var(--ink2);padding:6px 8px;border-radius:8px;border-inline-start:3px solid transparent}
+.navg a:hover{background:var(--soft);color:var(--ink)}
+.navg a.on{background:var(--pri-soft);color:var(--pri);font-weight:700;border-inline-start-color:var(--pri)}
+.navg a:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.navg a i{width:16px;height:16px;border-radius:5px;flex:none;background:var(--soft);border:1px solid var(--line)}
+.lvl{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:10px;padding:4px}
+.lvl button{font:inherit;font-size:13px;border:0;border-radius:7px;padding:5px 0;background:transparent;color:var(--ink2);cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--panel);color:var(--pri);font-weight:700;box-shadow:0 1px 2px rgba(15,29,58,.1)}
+.lvl button:focus-visible{outline:2px solid var(--pri)}
+.side-note{font-size:11.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+/* main */
+.main{min-width:0;padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;display:flex;flex-direction:column;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* heat strip */
+.top{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px}
+.heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:78px;border-radius:6px;color:var(--tile-ink);text-decoration:none;text-align:center;padding:6px}
+.tile b{font-size:13.5px;font-weight:700;line-height:1.4}
+.tile .num{font-size:13px;opacity:.95}
+.tile:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.sum h1{margin:0;font-size:15px;font-weight:800}
+.sum dl{margin:8px 0 0;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.sum dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.sum dt{color:var(--ink3)} .sum dd{margin:0;font-weight:700}
+.stamp{font-size:11.5px;color:var(--ink3);margin-top:8px}
+/* question cards */
+.qs{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.q{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;min-width:0}
+.q .strip{height:26px;background:var(--qs);display:flex;align-items:center;justify-content:flex-start;padding-inline:10px;font-size:11px;color:var(--qc);font-weight:700}
+.q .body{padding:10px 12px 12px}
+.q h3{margin:0;font-size:14px;font-weight:800;line-height:1.6}
+.q h3 em{font-style:normal;color:var(--qc)}
+.q p{margin:2px 0 0;font-size:12.5px;color:var(--ink3)}
+.q.big{grid-row:span 2}
+.q.big .body{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.q.big h3{font-size:19px}
+.q:hover{border-color:var(--qc)} .q:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.spark{display:block;width:100%;height:56px;margin-bottom:auto}
+section{scroll-margin-top:16px}
+section > h2{font-size:17px;margin:4px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-wrap:balance}
+section > h2 small{font-size:12px;font-weight:500;color:var(--ink3)}
+section > h2 em{font-style:normal;color:var(--pri)}
+/* snapshot */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.card .l{font-size:12.5px;color:var(--ink3)}
+.card .v{font-size:22px;font-weight:700;line-height:1.35}
+.card .v small{font-size:12px;color:var(--ink3);font-weight:500;margin-inline-start:4px}
+.card .f{font-size:12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;white-space:nowrap}
+.chip.up{color:var(--up);background:color-mix(in srgb,var(--up) 13%,transparent)}
+.chip.down{color:var(--down);background:color-mix(in srgb,var(--down) 12%,transparent)}
+.chip.flat{color:var(--ink2);background:color-mix(in srgb,var(--ink3) 15%,transparent)}
+.gr{font-family:var(--f-num);font-size:10.5px;font-weight:700;border:1px solid currentColor;border-radius:5px;padding:0 5px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.gA{color:var(--up)} .gB{color:var(--gold)} .gC{color:var(--warn)}
+.say{margin:10px 0 0;font-size:13.5px;color:var(--ink2);background:var(--pri-soft);border-radius:10px;padding:10px 12px}
+.say b{color:var(--ink)}
+/* table */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;border:0;background:transparent;color:var(--ink2);padding:3px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pri-soft);color:var(--pri);font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11.5px;color:var(--ink3);font-weight:600;text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--soft)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+td.n,th.n{text-align:left}
+.bar{display:flex;align-items:center;gap:8px;justify-content:flex-end;direction:ltr}
+.bar i{display:block;height:7px;border-radius:3px}
+.tag{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tag.cheap{color:var(--up);background:color-mix(in srgb,var(--up) 12%,transparent)}
+.tag.fair{color:var(--ink2);background:color-mix(in srgb,var(--ink3) 15%,transparent)}
+.note{font-size:12px;color:var(--ink3);margin:8px 0 0}
+/* news */
+.news{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nw{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.nw .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11.5px;color:var(--ink3)}
+.nw .src{font-weight:700;color:var(--pri)}
+.nw h3{margin:0;font-size:14.5px;line-height:1.6;text-wrap:balance}
+.nw p{margin:0;font-size:13px;color:var(--ink2)}
+.nw .imp{font-size:12px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:6px}
+.nw.hl{background:var(--soft);border-style:dashed}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filters button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:2px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--pri);color:var(--pri);background:var(--pri-soft);font-weight:700}
+.filters button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* learn / tools */
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.lc h3{margin:0 0 4px;font-size:14px}
+.lc p{margin:0;font-size:13px;color:var(--ink2)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.out div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.out .l{font-size:11.5px;color:var(--ink3)} .out .v{font-size:19px;font-weight:700}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.sc h3{margin:0;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.sc h3 span{font-size:12px;color:var(--ink3);font-weight:500}
+.sc p{margin:0;font-size:13px;color:var(--ink2)}
+ol.src{margin:0;padding-inline-start:26px;font-size:12px;color:var(--ink2);columns:2;column-gap:28px}
+ol.src li{break-inside:avoid;margin-bottom:4px}
+ol.src a{color:var(--pri);text-decoration:none} ol.src a:hover{text-decoration:underline}
+sup.r{font-size:10px;color:var(--pri);font-family:var(--f-num)}
+.foot{font-size:11.5px;color:var(--ink3)}
+.fc4{margin-bottom:10px}
+.fc2{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.bh{margin:0 0 8px;font-size:14px}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini div{border-inline-start:3px solid var(--c);background:var(--soft);border-radius:8px;padding:6px 10px;font-size:12.5px;display:flex;flex-direction:column}
+.mini b{font-size:12.5px}
+.mini span{color:var(--ink2)}
+table.reg td{vertical-align:top;font-size:13px}
+table.reg td:nth-child(2){min-width:280px;color:var(--ink2)}
+@media (max-width:1100px){.fc2{grid-template-columns:1fr}}
+body:not(.pro) [data-pro]{display:none!important} body.pro [data-beg]{display:none!important}
+@media (max-width:1100px){.top{grid-template-columns:1fr}.qs{grid-template-columns:1fr 1fr}.q.big{grid-row:auto;grid-column:1/-1}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:auto;flex-direction:row;align-items:center;gap:10px;overflow-x:auto;padding:8px max(16px,env(safe-area-inset-left,0px)) 8px max(16px,env(safe-area-inset-right,0px));border-inline-end:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+  .brand{flex:none;padding:3px 6px}.brand img{width:84px}
+  .brand span,.navg h4,.side-note,.navg a i{display:none}
+  .navg{flex-direction:row;gap:2px;flex:none}
+  .navg a{white-space:nowrap;padding:5px 9px;border-inline-start:0}
+  .lvl{flex:none;width:150px}
+  .main{padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.learn,.scen,.news,.calc{grid-template-columns:1fr}
+  html{scroll-padding-top:64px} section{scroll-margin-top:64px}
+}
+@media (max-width:560px){.heat{grid-template-columns:repeat(2,minmax(0,1fr))}.qs{grid-template-columns:1fr}ol.src{columns:1}.card .v{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--acc:var(--up)}
+.chip.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent)}
+.lead3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.big3{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.big3 .l{font-size:13px;color:var(--ink3);font-weight:600}
+.big3 .v{font-size:30px;font-weight:800;line-height:1.25}
+.big3 .v small{font-size:13px;color:var(--ink3);font-weight:500;margin-inline-start:4px}
+.big3 p{margin:0;font-size:13px;color:var(--ink2)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px}
+.head h1{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800}
+.head .d{font-size:12.5px;color:var(--ink3)}
+.oneline{margin:0;font-size:16px;font-weight:700;line-height:1.8;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--pri);border-radius:12px;padding:12px 16px;text-wrap:pretty}
+.risk{display:flex;flex-direction:column;gap:0}
+.risk li{list-style:none;display:grid;grid-template-columns:110px minmax(0,1fr) 170px;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.risk li:last-child{border-bottom:0}
+.risk .t{color:var(--ink2)}
+.risk .e .chip{white-space:normal}
+.risk .e{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.do{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.do b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qs{grid-template-columns:1.4fr 1fr 1fr}
+.part{margin:14px 0 -4px;font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:.02em;border-top:1px dashed var(--line);padding-top:10px}
+@media (max-width:900px){.lead3,.two{grid-template-columns:1fr}.risk li{grid-template-columns:1fr}}
+</style><style>.k-engine{margin:18px 0;padding:14px;border:1px solid var(--line,#e5eaf1);border-radius:12px;background:var(--panel,#fff)}
+.k-engine h2{margin:0 0 10px;font-size:15px}
+.k-eng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.k-eng-grid label{display:block;font-size:11.5px;margin-bottom:3px;opacity:.8}
+.k-eng-grid input,.k-eng-grid select{width:100%;padding:7px 8px;border:1px solid var(--line,#e5eaf1);border-radius:7px;font:13px Vazirmatn,Tahoma,sans-serif;background:var(--bg,#f6f8fb);color:inherit}
+.k-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.k-scard{text-align:center;padding:10px;border-radius:9px;border:1px solid var(--line,#e5eaf1);background:var(--bg,#f6f8fb)}
+.k-scard .s{font-size:22px;font-weight:800}
+.k-total{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;border:1px solid var(--line,#e5eaf1);background:var(--bg,#f6f8fb);margin-top:8px}
+.k-total .big{font-size:26px;font-weight:800}
+.k-rules{font-size:12px;opacity:.85;line-height:1.6;margin-top:8px}.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 40px;padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:14px}
+.cards9{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:6px}
+.kc{display:flex;flex-direction:column;gap:1px;padding:6px 9px 4px;border-radius:9px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);min-width:0}
+.kc.up{background:color-mix(in srgb,var(--up) 14%,var(--panel));border-color:color-mix(in srgb,var(--up) 40%,var(--line))}
+.kc.down{background:color-mix(in srgb,var(--down) 13%,var(--panel));border-color:color-mix(in srgb,var(--down) 38%,var(--line))}
+.kc b{font-size:11px;font-weight:600;color:var(--ink2)}.kc .v{font:700 14.5px var(--f-num);direction:ltr;text-align:right}
+.kc em{font-style:normal;font-size:10.5px;color:var(--ink2)}.kc.up em{color:var(--up)}.kc.down em{color:var(--down)}
+.kc svg{width:100%;height:20px;margin-top:2px;color:var(--ink3)}.kc.up svg{color:var(--up)}.kc.down svg{color:var(--down)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:5px;overflow-x:auto;background:var(--page);padding:7px 0;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:13px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:4px 13px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pri-soft);color:var(--pri);border-color:var(--pri);font-weight:700}
+.panel{display:flex;flex-direction:column;gap:16px}.panel[hidden]{display:none}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.bar2 input{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;min-width:200px}
+.k-hit{outline:2px solid var(--pri);background:var(--pri-soft)}.srcbox summary{cursor:pointer}.srcbox ol{font-size:12px;margin:8px 0 0}a.rl{color:var(--pri);text-decoration:none;font-family:var(--f-num)}</style><style id="mobile-css">
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}.scroll{-webkit-overflow-scrolling:touch}
+.gdl{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:var(--pri);font-weight:700;padding:12px 14px}
+.gdl small{font-weight:400;color:var(--ink2);display:block;font-size:12px}
+@media(max-width:640px){
+.wrap{padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));gap:10px}
+.bar2 h1{font-size:18px!important}.bar2 input{width:100%;min-width:0;font-size:16px}
+.cards9{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.kc{padding:7px 10px 5px}.kc .v{font-size:16px}.kc em{font-size:11px}
+.tabs{margin:0 -12px;padding:7px 12px;gap:6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:8px 14px;font-size:13.5px}
+.panel{gap:14px}section>h2{font-size:17px}.box{padding:12px}
+table{font-size:12.5px}th,td{padding:6px 7px}
+.two,.fc2,.big3,.lead3{grid-template-columns:1fr!important}.cards,.fc4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+input,select,button{font-size:16px}.tabs button{font-size:13.5px}
+}
+@media(max-width:380px){.cards9{grid-template-columns:1fr 1fr}.kc b{font-size:10.5px}}
+.bnav{position:fixed;inset:auto 0 0 0;z-index:20;display:flex;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;color:var(--ink2);font:inherit;font-size:10.5px;padding:5px 2px;border-radius:10px;cursor:pointer}
+.bnav button i{font-style:normal;font-size:17px;line-height:1}.bnav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bnav button[aria-selected=true]{color:var(--pri);background:var(--pri-soft);font-weight:700}
+.wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.nchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.nchips::-webkit-scrollbar{display:none}
+.nchip{font:inherit;font-size:13px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:6px 13px;cursor:pointer}
+.nchip[aria-pressed=true]{background:var(--pri-soft);color:var(--pri);border-color:var(--pri);font-weight:700}
+.nlist{display:flex;flex-direction:column;gap:8px}.ni{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px}
+.ni[hidden]{display:none}.nt{font-weight:700;font-size:14px;line-height:1.6}.nt a{color:var(--ink);text-decoration:none}
+.en{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px}.nm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:5px}
+.nb{background:var(--pri);color:#fff;border-radius:6px;padding:1px 7px;font-weight:700}
+.panel>.cards9{margin-bottom:2px}
+@media(min-width:900px){.bnav{max-width:560px;margin:0 auto;left:0;right:0;bottom:10px;border:1px solid var(--line);border-radius:16px}}
+[hidden]{display:none!important}.ni .news-summary{margin:5px 0;color:var(--ink2);font-size:.88rem}</style></head><body><div class="wrap"><div class="bar2"><div><h1 style="margin:0;font-size:22px;font-weight:800">برگه صبح · شرکت صنعت و معدن اهداف</h1><span style="font-size:12.5px;color:var(--ink3)">{{JDATE}} · رنگ سبز یعنی افزایش نسبت به آخرین مقدار موجود · قیمت‌های تومانی</span></div><input id="kSearch" type="search" placeholder="جستجو و Enter…"></div><div class="panel" id="p-home"><p class="note" id="live-status" role="status" hidden></p><div class="cards9" id="sec-cards"><!--CARDS--></div>{{NOTE}}<section id="sec-bourse"><h2>نمادها <small>همهٔ نمادهای پیگیری‌شده · ★ اولویت</small></h2><div class="box"><!--SYMBOLS--><p class="note">منبع قیمت: TSETMC. فهرست برای پایش اهداف و بازارهای هم‌گروه تهیه شده است.</p></div></section><section><h2>شاخص کل <small>بورس تهران</small></h2>
+      
+      <div class="two">
+        <div class="box">
+          <div class="big3" style="border:0;padding:0"><span class="l">شاخص کل</span><span class="v"><span class="num">8,497,499</span></span><span><span class="chip down">−۱۶٬۱۶۷ واحد · <span class="num">−0.19%</span></span> <span class="gr gC">C</span></span></div>
+          <p class="note">شاخص هم‌وزن +۰٫۵۴٪؛ ارزش معاملات خرد سهام حدود ۴۹ همت<sup class="r">[58]</sup>. خالص خروج پول حقیقی از سهام، حق‌تقدم و صندوق‌های سهامی ۱٬۹۲۱ میلیارد تومان در یک منبع <sup class="r">[56]</sup> و حدود ۱٫۶ تا ۱٫۸ همت در منابع دیگر <sup class="r">[57]</sup>؛ منابع اختلاف دارند.</p>
+        </div>
+        <div class="box">
+          <h3 class="bh">امروز چه چیزی را ببینیم</h3>
+          <div class="mini">
+            <div style="--c:var(--pri)"><b>مرز ۸٫۵ میلیون</b><span>شاخص در ابتدای معامله تا ۸٫۴۲۵ میلیون افت کرد و بخشی را جبران کرد، ولی زیر ۸٫۵ میلیون بسته شد<sup class="r">[58]</sup>.</span></div>
+            <div style="--c:var(--grn)"><b>واگرایی شاخص کل و هم‌وزن</b><span>تعداد نمادهای مثبت و سفارش‌های خرید بیشتر از منفی‌ها بود، ولی فشار فروش در نمادهای بزرگ شاخص کل را منفی نگه داشت<sup class="r">[56]</sup>.</span></div>
+            <div style="--c:var(--down)"><b>خروج پول حقیقی دو روز پیاپی</b><span>دوشنبه ۹۷ تا ۳۷۰ میلیارد و سه‌شنبه ۱٫۶ تا ۱٫۹ همت. برداشت ما: اگر ورود برنگردد، فشار فروش ادامه پیدا می‌کند.</span></div>
+            <div style="--c:var(--org)"><b>اونس و فلزی‌ها</b><span>اونس به پایین‌ترین سطح یک‌ساله رسیده؛ برای صندوق‌های طلا و فلزی‌ها خبر خوبی نیست (برداشت ما). برای مس رقم تازه پیدا نشد.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:10px">
+        <h3 class="bh">مرور معاملات اخیر بورس</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>جلسه</th><th>شاخص کل</th><th>پول حقیقی</th><th>نکته</th></tr></thead>
+          <tbody>
+            <tr><td>یکشنبه ۱ آذر</td><td><span class="chip down">−۰٫۱۹٪</span> <span class="num">8,497,499</span></td><td><span class="chip down">خروج ۱٫۶ تا ۱٫۹ همت</span></td><td>هم‌وزن بالا رفت؛ شاخص کل منفی ماند</td></tr>
+            <tr><td>شنبه ۳۰ آبان</td><td><span class="chip up">+۰٫۵۷٪</span> <span class="num">8,513,679</span></td><td><span class="chip down">خروج ۹۷ تا ۳۷۰ میلیارد</span></td><td>عبور از سقف تاریخی و عقب‌نشینی نیمه دوم</td></tr>
+            <tr><td>پنجشنبه ۲۸ آبان</td><td><span class="chip up">+۱٫۳۴٪</span> <span class="num">8,465,594</span></td><td><span class="chip up">ورود بیش از ۵٫۵ همت</span></td><td>افت شنبه جبران شد</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">رقم‌های دوشنبه و یکشنبه از برگه‌های قبلی است. داده پایان جلسه امروز بعد از ساعت ۱۲:۳۰ منتشر می‌شود.</p>
+      </div>
+    </section><section><h2>صندوق‌های طلا <small>۸ آذر · TSETMC</small></h2><div class="box"><!--FUNDS--><p class="note">حباب نسبت به NAV بدون منبع NAV محاسبه نشد.</p></div></section>
+      
+      <div class="lead3">
+        <div class="big3"><span class="l">مس · LME سه‌ماهه رسمی</span><span class="v"><span class="num">$13,545</span><small>/تن</small></span><span><span class="chip down">پنجمین هفته افت</span> <span class="gr gB">B</span></span><p>رقم جمعه ۱۳ نوامبر (رقم تازه‌تر تأییدشده پیدا نشد)؛ کمترین از ۱۷ ژوئیه. موجودی LME ۳۲۹٬۱۰۰ تن<sup class="r">[8][9]</sup></p></div>
+        <div class="big3"><span class="l">طلا · اسپات</span><span class="v"><span class="num">$3,796</span><small>/اونس</small></span><span><span class="chip down">پایین‌ترین از سپتامبر ۲۰۲۵</span> <span class="gr gB">B</span></span><p>ساعت ۰۲:۴۲ گرینویچ؛ ۱٫۴٪ افت امروز و ۴٫۶٪ افت هفته منتهی به ۱۳ نوامبر<sup class="r">[54]</sup></p></div>
+        <div class="big3"><span class="l">سنگ‌آهن · SGX</span><span class="v"><span class="num">$91.3</span><small>/تن</small></span><span><span class="chip flat">آخرین رقم تأییدشده: ۲ نوامبر</span> <span class="gr gB">B</span></span><p>رقم تازه‌تری پیدا نشد؛ نزدیک کف دوساله<sup class="r">[10]</sup></p></div>
+      </div>
+    <div id="live-steel" hidden></div><!--STEEL_TABLE-->
+      
+      <div class="cards fc4">
+        <div class="card"><span class="l">میلگرد · میانگین موزون بورس کالا</span><span class="v"><span class="num">102,203</span><small>ت/کیلو</small></span><span class="f"><span class="chip down"><span class="num">−4%</span> نسبت به هفته قبل</span><span class="gr gB">B</span></span><span class="f">چهارشنبه ۲۰ آبان؛ ۵۰٬۰۶۸ تن عرضه<sup class="r">[1]</sup></span></div>
+        <div class="card"><span class="l">تیرآهن · میانگین موزون بورس کالا</span><span class="v"><span class="num">131,348</span><small>ت/کیلو</small></span><span class="f"><span class="chip flat">آخرین روز عرضه</span><span class="gr gC">C</span></span><span class="f">به گزارش ۲۴ آبان؛ نشانه‌هایی از افزایش تقاضا<sup class="r">[2]</sup></span></div>
+        <div class="card"><span class="l">شمش بلوم · میانگین موزون</span><span class="v"><span class="num">82,133</span><small>ت/کیلو</small></span><span class="f"><span class="chip flat">۱۹ آبان</span><span class="gr gC">C</span></span><span class="f">برای ۲۳ آبان حدود ۹۴٬۲۱۵ ثبت شده؛ احتمالاً بلوم آلیاژی و قابل مقایسه نیست<sup class="r">[3]</sup></span></div>
+        <div class="card"><span class="l">پیش‌دریافت خرید فولاد</span><span class="v">۱۰۰٪ ← ۲۰٪</span><span class="f"><span class="chip up">از ۲۶ آبان</span><span class="gr gC">C</span></span><span class="f">بلوم، بیلت، تیرآهن، میلگرد، ناودانی، نبشی و ورق گرم<sup class="r">[5]</sup></span></div>
+      </div>
+      <div class="fc2">
+        <div class="box">
+          <h3 class="bh">بازار آزاد امروز (دوشنبه) <span class="gr gB">B</span><sup class="r">[6]</sup></h3>
+          <div class="scroll"><table>
+            <thead><tr><th>محصول</th><th class="n">تومان/کیلو</th><th>تغییر</th></tr></thead>
+            <tbody>
+              <tr><td>تیرآهن ۱۶ ذوب‌آهن اصفهان</td><td class="n num">136,360</td><td><span class="chip up">+۳٬۰۰۰</span></td></tr>
+              <tr><td>تیرآهن ۱۸ نرمال</td><td class="n num">122,727</td><td><span class="chip up">+۹٬۰۰۰</span></td></tr>
+              <tr><td>تیرآهن ۱۶ یزد</td><td class="n num">112,727</td><td><span class="chip flat">ثابت</span></td></tr>
+              <tr><td>تیرآهن ۱۴ اشتهارد</td><td class="n num">110,909</td><td><span class="chip flat">ثابت</span></td></tr>
+              <tr><td>میلگرد ۱۴ آناهیتا گیلان</td><td class="n num">110,910</td><td><span class="chip flat">ثابت</span></td></tr>
+              <tr><td>میلگرد ۱۰ کاوه تیکمه‌داش</td><td class="n num">110,180</td><td><span class="chip up">+۶۰۰</span></td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">فاصله میلگرد بازار آزاد با میانگین بورس کالا حدود ۸٪ است (محاسبه ما).</p>
+        </div>
+        <div class="box">
+          <h3 class="bh">خبرها و برداشت</h3>
+          <div class="mini">
+            <div style="--c:var(--org)"><b>میلگرد در بورس کالا ۴٪ ارزان شد</b><span>چهارشنبه ۲۰ آبان، بیش از ۵۰ هزار تن میلگرد ساختمانی (سایز ۱۲ تا ۲۰) عرضه شد <span class="gr gB">B</span><sup class="r">[1]</sup></span></div>
+            <div style="--c:var(--pri)"><b>شنبه ۲۳ آبان: ۵۰٬۷۸۴ تن عرضه</b><span>تیرآهن، شمش بلوم، میلگرد، میلگرد کلاف و ورق <span class="gr gB">B</span><sup class="r">[4]</sup></span></div>
+            <div style="--c:var(--down)"><b>تیرآهن هفته سوم آبان ارزان‌تر</b><span>میانگین قیمت ۱۲ تا ۱۹ آبان حدود ۱٫۸۷٪ پایین آمد (گزارش هفتگی سایت آهن) <span class="gr gC">C</span><sup class="r">[7]</sup></span></div>
+            <div style="--c:var(--grn)"><b>پیش‌دریافت ۲۰٪</b><span>خرید با نقدینگی کمتر ممکن می‌شود؛ معمولاً تقاضا و رقابت در عرضه‌ها بالا می‌رود. برداشت ماست.</span></div>
+          </div>
+        </div>
+      </div>
+    </div><div class="panel" id="p-news" hidden><section><h2>خبرها <small>ایران، جهان و تحلیل بازار</small></h2><!--NEWS_FEED--></section></div><div class="panel" id="p-week" hidden><section><h2>وضعیت هفتهٔ گذشته</h2>
+      <div class="note" style="margin-bottom:12px;background:#fff8e6;border-right:3px solid #e1b44d;padding:10px 12px;font-size:0.92rem">
+        <strong>به‌روزرسانی ۵ دسامبر ۲۰۲۶:</strong> اونس حدود ۳۷۸۵ دلار معامله می‌شود. شورای جهانی طلا (WGC) وزن بهینه طلا را بسته به رژیم کلان بین ۱ تا ۹ درصد اعلام کرد. UBS هدف پایان ۲۰۲۶ را به ۴۲۵۰ دلار کاهش داد اما هدف پایان ۲۰۲۷ را روی ۵۰۰۰ دلار نگه داشت. فشار نرخ واقعی و دلار قوی همچنان عامل اصلی ضعف کوتاه‌مدت است.
+      </div>
+      <div class="box">
+        <div class="scroll"><table class="reg"><thead><tr><th>رویداد</th><th>وضعیت این هفته</th><th>اثر بر دلار آزاد</th><th>اثر بر اونس</th></tr></thead><tbody>
+          <tr><td style="font-weight:700">سیاست داخلی آمریکا</td><td>دموکرات‌ها از ۱۳ دی کنترل هر دو مجلس را دارند و می‌توانند بودجه جنگ را محدود کنند (بودجه فعلی ۲۰ آذر تمام می‌شود). طرح استیضاح هگست، وزیر جنگ، ۱۹ آبان با رأی ۲۱۱ به ۲۰۴ کنار گذاشته شد ولی ممکن است سال آینده برگردد. برای خنثی کردن وتو، دموکرات‌ها اکثریت دو‌سوم ندارند<sup class="r">[40][41]</sup></td><td><span class="chip down">فشار رو به پایین (میان‌مدت)</span></td><td><span class="chip up">مثبت (دلار آمریکا ضعیف‌تر)</span></td></tr>
+          <tr><td style="font-weight:700">مذاکره ایران و آمریکا</td><td>ترامپ پس از دیدار نخست‌وزیر قطر (۱۸ آبان) از «حرکت مثبت» گفت؛ ایران مذاکره را تکذیب کرد و آن را به شروط هفت‌گانه (رفع محاصره و تحریم، آزادسازی دارایی، توقف جنگ در همه جبهه‌ها) گره زد. به نقل Trading Economics، ترامپ در پایان هفته گفت دیگر به توافق نیازی ندارد<sup class="r">[18][19][23]</sup></td><td><span class="chip flat">خنثی؛ بن‌بست</span></td><td><span class="chip flat">کم‌اثر</span></td></tr>
+          <tr><td style="font-weight:700">تنگه هرمز</td><td>ایران می‌گوید تا پذیرش شروط بسته می‌ماند؛ سه نفتکش در ۲۰ آبان در «مسیر غیرمجاز» با مین برخورد کردند. اکتبر با ۳۷ حمله پرحادثه‌ترین ماه جنگ بود<sup class="r">[18]</sup></td><td><span class="chip up">فشار رو به بالا</span></td><td><span class="chip warn">دوطرفه</span></td></tr>
+          <tr><td style="font-weight:700">محاصره و تحریم آمریکا</td><td>آمریکا به‌جای حمله تازه، محاصره بنادر و تحریم را تشدید کرده و عملیات قطع مسیرهای زمینی انتقال سلاح را اعلام کرده است<sup class="r">[19]</sup></td><td><span class="chip up">فشار رو به بالا</span></td><td><span class="chip flat">کم‌اثر</span></td></tr>
+          <tr><td style="font-weight:700">نفت</td><td>برنت حدود ۹۶ دلار؛ کف ده‌هفته‌ای ۹۱٫۵ در ۱۹ آبان. تولید عربستان در اکتبر ۲۶٪ بالا رفت و صادرات منطقه از مسیرهای جایگزین بهبود یافته<sup class="r">[23]</sup></td><td><span class="chip flat">کم‌اثر</span></td><td><span class="chip up">نفت ارزان‌تر: فشار تورمی کمتر</span></td></tr>
+          <tr><td style="font-weight:700">اقتصاد منطقه</td><td>IMF رشد ۲۰۲۶ خاورمیانه، شمال آفریقا و پاکستان را منفی ۱٫۳٪ و خلیج فارس را منفی ۴٫۸٪ پیش‌بینی کرده؛ اگر جنگ تا بهار ۲۰۲۷ ادامه یابد، نفت ۲۰۲۷ حدود ۱۳۰ دلار<sup class="r">[38]</sup></td><td><span class="chip up">فشار رو به بالا</span></td><td><span class="chip warn">دوطرفه</span></td></tr>
+          <tr><td style="font-weight:700">اقتصاد ایران</td><td>سناریوی محتمل خواجه‌پور «فرسایش مدیریت‌شده» است: رشد زیر ۲٪، تورم ۳۰ تا ۴۵٪ و ادامه کاهش ارزش ریال<sup class="r">[39]</sup></td><td><span class="chip up">رشد تدریجی</span></td><td><span class="chip flat">بی‌اثر</span></td></tr>
+        </tbody></table></div>
+        <p class="note">ستون‌های «اثر» برآورد تهیه‌کننده از جهت معمول اثر است، نه اندازه‌گیری آماری. در هفته ۱۰ تا ۱۵ آبان خبر کاهش احتمال حمله هم اونس را ۵٪ بالا برد و هم دلار آزاد را ۱٫۵٪ پایین آورد و ۱۸ عیار تقریباً ثابت ماند.</p>
+      </div>
+    </section><section id="sec-oil"><h2>نفت · وضعیت، عوامل و پیش‌بینی <small>۵ دسامبر ۲۰۲۶</small></h2>
+      <div class="box">
+        <div class="cards fc4">
+          <div class="card"><span class="l">برنت · اسپات فعلی</span><span class="v num">~۹۱$</span><span class="f"><span>۴–۵ دسامبر</span></span></div>
+          <div class="card"><span class="l">WTI · اسپات</span><span class="v num">~۸۳$</span><span class="f"><span>۴ دسامبر</span></span></div>
+          <div class="card"><span class="l">EIA · میانگین ۲۰۲۶</span><span class="v num">~۹۷$</span><span class="f"><span>نوامبر STEO <span class="gr gA">A</span></span></span></div>
+          <div class="card"><span class="l">EIA · میانگین ۲۰۲۷</span><span class="v num">~۸۶$</span><span class="f"><span>پایان سال ~۷۷$</span></span></div>
+        </div>
+        <p style="margin:12px 0 6px;font-weight:700">عوامل مؤثر اصلی</p>
+        <ul style="margin:0 0 12px 18px;line-height:1.6">
+          <li><strong>تنگه هرمز:</strong> حملات ادامه دارد → حمایت قیمتی کوتاه‌مدت (جریان صادرات خلیج هنوز بالای ۸۰٪ سطح قبل از جنگ)</li>
+          <li><strong>موجودی آمریکا:</strong> افزایش موجودی + ضعف اشتغال → فشار نزولی</li>
+          <li><strong>تولید شیل و بازگشت عرضه خلیج:</strong> فشار میان‌مدت نزولی</li>
+          <li><strong>تقاضای جهانی:</strong> IEA و EIA کاهش تقاضا در ۲۰۲۶ را گزارش کرده‌اند</li>
+        </ul>
+        <p style="margin:8px 0 4px;font-weight:700">پیش‌بینی خلاصه</p>
+        <p class="note">بیشتر نهادها (EIA، OIES، Goldman، Morgan Stanley) قیمت برنت را در ۲۰۲۷ پایین‌تر از سطح فعلی می‌بینند (محدوده حدود ۶۶–۸۸ دلار بسته به سناریو). ریسک اصلی صعودی، تشدید اختلال در هرمز است. منابع: EIA STEO نوامبر، IEA Oil Market Report، گزارش‌های بانکی.</p>
+      </div>
+    </section><section><h2>هفتهٔ پیش رو</h2>
+      <div class="note" style="margin-bottom:10px;font-size:0.9rem;color:#555">بر اساس قیمت فعلی حدود ۳۷۸۵ دلار و فشار نرخ واقعی بالا (دسامبر ۲۰۲۶)</div>
+      <div class="scen">
+        <div class="sc" style="--c:var(--ylw)"><h3>پایه: تثبیت زیر ۳,۹۰۰ <span>حدود ۵۰٪</span></h3><p>اونس <b class="num">3,720–3,880</b>؛ ۱۸ عیار نظری <b class="num">23.8–25.0</b> میلیون. نرخ واقعی بالا و دلار قوی فشار ادامه دارد؛ خرید بانک‌های مرکزی حمایتی محدود ایجاد می‌کند.</p></div>
+        <div class="sc" style="--c:var(--up)"><h3>صعودی <span>حدود ۲۰٪</span></h3><p>اونس <b class="num">3,880–4,050</b>؛ ۱۸ عیار <b class="num">25.0–26.2</b> میلیون. کاهش انتظارات افزایش نرخ یا ضعف داده‌های آمریکا می‌تواند پوشش فروش ایجاد کند.</p></div>
+        <div class="sc" style="--c:var(--down)"><h3>نزولی <span>حدود ۳۰٪</span></h3><p>اونس <b class="num">3,550–3,720</b>؛ ۱۸ عیار <b class="num">22.8–23.8</b> میلیون. ادامه قدرت دلار و نرخ واقعی بالا، شکست سطوح حمایتی اخیر.</p></div>
+      </div>
+      <p class="note">سطوح بر اساس قیمت فعلی و گزارش‌های WGC/UBS تنظیم شده. تحلیل کامل‌تر در داشبورد طلا.</p>
+    </section></div><div class="panel" id="p-fc" hidden><a class="box gdl" href="{{GOLD_URL}}" target="_blank" rel="noopener"><span>داشبورد هفتگی طلا جهان و ایران<small>نمودارها، کارنامهٔ پیش‌بینی‌ها و فهرست کامل منابع</small></span><span>باز کردن ←</span></a><section><h2>پیش‌بینی‌ها</h2>
+      
+      <div class="cards fc4">
+        <div class="card"><span class="l">اونس · هدف پایان ۲۰۲۶ · اجماع اخیر</span><span class="v num">$4,250</span><span class="f"><span class="chip up"><span class="num">+12%</span>&nbsp;از امروز</span><span>مبتنی بر UBS و چند نهاد دیگر</span></span></div>
+        <div class="card"><span class="l">اونس · هدف پایان ۲۰۲۶ · UBS (به‌روز)</span><span class="v num">$4,250</span><span class="f"><span class="chip up"><span class="num">+12%</span>&nbsp;از امروز</span><span>۱ دسامبر <span class="gr gB">B</span></span></span></div>
+        <div class="card"><span class="l">اونس · هدف پایان ۲۰۲۷ · UBS</span><span class="v num">$5,000</span><span class="f"><span>بدون تغییر نسبت به قبل</span></span></div>
+        <div class="card"><span class="l">وزن بهینه طلا در سبد · WGC</span><span class="v"><span class="num">۱–۹٪</span></span><span class="f"><span>بسته به رژیم کلان (۴ دسامبر) <span class="gr gA">A</span></span></span></div>
+        <div class="card"><span class="l">دلار آزاد · پایان ۱۴۰۵ · کارشناسان داخلی</span><span class="v"><span class="num">250–320</span><small>هزار تومان</small></span><span class="f"><span>بازه نظر ۴ کارشناس، مهر ۱۴۰۵ <span class="gr gB">B</span></span></span></div>
+        <div class="card"><span class="l">۱۸ عیار · پایان ۱۴۰۵ · سناریوی پایه</span><span class="v"><span class="num">29.5</span><small>میلیون تومان</small></span><span class="f"><span class="chip up"><span class="num">+20%</span>&nbsp;از امروز</span><span>برآورد ما</span></span></div>
+      </div>
+      <div class="fc2">
+        <div class="box">
+          <h3 class="bh">اونس: آخرین پیش‌بینی نهادها</h3>
+          <div class="scroll"><table><thead><tr><th>نهاد</th><th class="n">عدد</th><th>افق</th><th>انتشار</th></tr></thead><tbody>
+            <tr><td style="font-weight:700">Goldman Sachs</td><td class="n num">$4,150</td><td>پایان ۲۰۲۶ (از ۴,۶۵۰)؛ ۴,۸۰۰ پایان ۲۰۲۷</td><td>۶ نوامبر <span class="gr gB">B</span><sup class="r">[30]</sup></td></tr>
+            <tr><td style="font-weight:700">بانک جهانی</td><td class="n num">$4,600</td><td>میانگین ۲۰۲۶؛ ۴,۲۵۰ برای ۲۰۲۷</td><td>۲۸ اکتبر <span class="gr gA">A</span><sup class="r">[31]</sup></td></tr>
+            <tr><td style="font-weight:700">Metals Focus</td><td class="n num">$4,600</td><td>میانگین ۲۰۲۶؛ ۵,۳۳۰ برای ۲۰۲۷</td><td>۲۱ اکتبر <span class="gr gB">B</span><sup class="r">[32]</sup></td></tr>
+            <tr><td style="font-weight:700">HSBC</td><td class="n num">$4,490</td><td>میانگین ۲۰۲۶؛ ۴,۸۲۵ برای ۲۰۲۷</td><td>۱ اکتبر <span class="gr gB">B</span><sup class="r">[33]</sup></td></tr>
+            <tr><td style="font-weight:700">TD Securities</td><td class="n num">$4,200</td><td>پایان ۲۰۲۶؛ ۵,۳۵۰ فصل سوم ۲۰۲۷ (دقیق‌ترین در کارنامه ما)</td><td>اوت <span class="gr gB">B</span><sup class="r">[34]</sup></td></tr>
+            <tr><td style="font-weight:700">بانک‌های مرکزی (OMFIF)</td><td class="n num">$5,000–6,000</td><td>نظر ۶۱٪ از ۷۴ بانک مرکزی تا ژوئن ۲۰۲۷</td><td>ژوئیه <span class="gr gB">B</span><sup class="r">[35]</sup></td></tr>
+          </tbody></table></div>
+          <p class="note">اجماع وزنی: وزن هر نهاد متناسب با ۱ ÷ (میانگین خطای سه سال اخیر)²؛ روش و جدول کامل در <a class="rl2" href="{{GOLD_URL}}" target="_blank" rel="noopener" style="color:var(--pri)">«داشبورد طلا جامع»</a><sup class="r">[29]</sup>.</p>
+        </div>
+        <div class="box">
+          <h3 class="bh">دلار آزاد: نظر کارشناسان ایرانی تا پایان ۱۴۰۵</h3>
+          <div class="scroll"><table><thead><tr><th>کارشناس</th><th class="n">هزار تومان</th><th>شرط یا توضیح</th></tr></thead><tbody>
+            <tr><td style="font-weight:700">علیرضا توکلی‌کاشی</td><td class="n num">270–320</td><td>با رفع تحریم کامل حتی تا ۱۰۰ هزار</td></tr>
+            <tr><td style="font-weight:700">پیام الیاس‌کردی</td><td class="n num">230–300+</td><td>۲۳۰ با «توافق خیلی خوب»، وگرنه بالای ۳۰۰</td></tr>
+            <tr><td style="font-weight:700">امین رشیدی</td><td class="n num">240–300</td><td>کوتاه‌مدت حدود ۲۴۰، با همین روند ۳۰۰ تا پایان سال</td></tr>
+            <tr><td style="font-weight:700">پیمان مولوی</td><td class="n num">250</td><td>میانگین پایان سال؛ با تنش نظامی رشد بیش از ۸۰٪</td></tr>
+          </tbody></table></div>
+          <p class="note">از گفت‌وگوهای اقتصادنیوز (۵ مهر) و اقتصاد۲۴ (اواخر شهریور)<sup class="r">[36][37]</sup>، درجه <span class="gr gB">B</span>. نظر کارشناسی است، نه خروجی مدل. دلار صبح امروز (چهارشنبه) حدود ۲۶۸٫۴ هزار است.</p>
+          <h3 class="bh" style="margin-top:12px">هفته جاری (برآورد ما)</h3>
+          <div class="mini">
+            <div style="--c:var(--ylw)"><b>پایه · ۵۰٪</b><span>دلار <span class="num">262–272</span> هزار؛ ۱۸ عیار نظری <span class="num">24.0–26.0</span> م</span></div>
+            <div style="--c:var(--down)"><b>افت · ۲۵٪</b><span>پیشرفت میانجی‌گری قطر: دلار <span class="num">250–262</span>؛ ۱۸ عیار <span class="num">22.6–24.6</span> م</span></div>
+            <div style="--c:var(--up)"><b>جهش · ۲۵٪</b><span>کنار رفتن گفت‌وگو یا درگیری: دلار <span class="num">272–285</span>؛ ۱۸ عیار <span class="num">25.3–27.5</span> م</span></div>
+          </div>
+        </div>
+      </div>
+    </section></div><div class="panel" id="p-gold" hidden><section><h2>محرک‌های نرخ بهره و طلا <small>داده‌های آمریکا · روابط · امتیاز قانون‌محور</small></h2>
+      
+      <!--MACRO_CARDS-->
+    <div class="box"><h3 class="bh">زنجیرهٔ اثر</h3><div class="scroll"><table><thead><tr><th>از</th><th>به</th><th>رابطه</th></tr></thead><tbody><tr><td>NFP / اشتغال</td><td>انتظارات نرخ فدرال</td><td>↑ اشتغال → ↑ احتمال نرخ</td></tr><tr><td>CPI / تورم</td><td>انتظارات نرخ فدرال</td><td>↑ تورم → ↑ احتمال نرخ</td></tr><tr><td>انتظارات تورمی</td><td>نرخ واقعی</td><td>↓ انتظار تورم → ↑ نرخ واقعی (با بازده ثابت)</td></tr><tr><td>نرخ واقعی</td><td>اونس</td><td>↑ واقعی → معمولاً ↓ اونس</td></tr><tr><td>DXY</td><td>اونس / نفت</td><td>↑ دلار جهانی → فشار روی کامودیتی دلاری</td></tr><tr><td>اونس</td><td>طلای ۱۸ / سکه</td><td>از مسیر اونس×دلار تومان</td></tr><tr><td>دلار تومان</td><td>طلای ۱۸ / سکه</td><td>↑ دلار → ↑ ریالی حتی با اونس ثابت</td></tr><tr><td>برنت</td><td>تابان / انرژی</td><td>↑ برنت → حمایت نسبی داستان پتروشیمی</td></tr></tbody></table></div><p class="note">اثر مستقیم بر دلار آزاد محدود است؛ کانال اصلی اونس × دلار است. {{MACRO_LINE}}</p></div><section class="k-engine" id="k-drivers">
+  <h2>محرک‌های طلا · موتور قانون‌محور، نسخه ۳ · با حساسیت تانژانتی (۵ دسامبر ۲۰۲۶)</h2>
+  <div class="k-eng-grid">
+    <div><label>بازده واقعی ۱۰ساله (٪)</label><input type="number" id="kyReal" value="{{KY_REAL}}" step="0.01"></div>
+    <div><label>تغییر هفتگی (bp)</label><input type="number" id="kyChg" value="{{KY_CHG}}" step="1"></div>
+    <div><label>Core CPI ماهانه (٪)</label><input type="number" id="kyCore" value="{{KY_CORE}}" step="0.1"></div>
+    <div><label>غافلگیری تورم</label>
+      <select id="kySur"><option value="hot"{{SEL_hot}}>داغ‌تر</option><option value="inline"{{SEL_inline}}>مطابق</option><option value="cool"{{SEL_cool}}>خنک‌تر</option></select>
+    </div>
+    <div><label>تغییر هفتگی DXY (٪)</label><input type="number" id="kyDxy" value="{{KY_DXY}}" step="0.1"></div>
+    <div><label>ریسک ژئوپلیتیک</label>
+      <select id="kyGeo"><option value="high"{{SEL_high}}>بالا</option><option value="medium"{{SEL_medium}}>متوسط</option><option value="low"{{SEL_low}}>پایین</option></select>
+    </div>
+  </div>
+  <button type="button" id="kyCalc" style="padding:8px 14px;border:0;border-radius:8px;background:#1e4fd6;color:#fff;font:700 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer">محاسبه تأثیر</button>
+  <div class="k-scores" id="kyScores"></div>
+  <div class="k-total" id="kyTotal"><div class="big" id="kySum">0</div><div><div id="kyLbl" style="font-weight:700">—</div><div id="kySub" style="font-size:12px;opacity:.8">اعداد را وارد و محاسبه کنید</div></div></div>
+  <div class="k-rules" style="margin-bottom:6px"><b>منبع ورودی‌ها (تا ۲۰ نوامبر):</b> بازده واقعی ۱۰ساله حدود ۲٫۸۹٪ (Investorideas، C)<sup class="r">[49]</sup>؛ مقدار ۱۳ نوامبر ۲٫۹۱٪ (FRED، A) بود، پس تغییر حدود −۲bp است و تأییدشدهٔ دقیق نیست. Core CPI اکتبر ۰٫۳٪ و «داغ‌تر از انتظار» (اجماع ۰٫۲٪)<sup class="r">[49]</sup>. DXY هفتگی حدود +۰٫۳ تا +۰٫۴۵٪ (۱۰۳٫۸۴)<sup class="r">[48][47]</sup>؛ توجه: عدد +۱٫۱٪ که قبلاً پیشنهاد دادم مربوط به هفتهٔ پیش از آن بود و برای این هفته درست نیست. ریسک ژئوپلیتیک ورودی دستی است. این موتور فقط عوامل قانون‌محور را می‌شمارد و فروش اجباری و خلأ نقدینگی را نمی‌بیند؛ به همین دلیل نتیجهٔ آن برای افت ۹٪ هفته «ملایم» می‌ماند.</div>
+  <div class="k-rules">نسخه ۲: هر عامل با تابع tanh به امتیازی بین −۲ و +۲ تبدیل می‌شود، پس جابه‌جایی کوچک ورودی (مثلاً ۱bp در بازده واقعی) امتیاز را کم تکان می‌دهد و مرز پله‌ای وجود ندارد. بازده واقعی: −tanh((سطح−۲٫۰)/۰٫۸) − tanh(تغییر هفتگی/۱۵bp) · Core: −tanh((Core−۰٫۳)/۰٫۱) و ±۰٫۷ برای غافلگیری · DXY: −tanh(تغییر/۰٫۶٪) · ژئوپلیتیک: ۰ | +۰٫۵ | +۱. مراکز و وزن‌ها دلخواه‌اند و بک‌تست نشده‌اند؛ تا اعتبارسنجی نشده، موتور فقط ابزار توضیحی است، نه سیگنال معامله. دسته‌بندی جمع: ≤−۲٫۵ فشار قوی | تا −۰٫۵ ملایم | بین ±۰٫۵ خنثی | تا +۲٫۵ حمایت ملایم | بیشتر قوی.</div>
+</section></section>
+      
+      <div class="box calc">
+        <div>
+          <div class="field"><label for="inOz"><span>اونس (دلار)</span><span class="num" id="vOz"></span></label><input type="range" id="inOz" min="{{OZ_MIN}}" max="{{OZ_MAX}}" step="10" value="{{OZ}}"></div>
+          <div class="field"><label for="inUsd"><span>دلار آزاد (تومان)</span><span class="num" id="vUsd"></span></label><input type="range" id="inUsd" min="{{USD_MIN}}" max="{{USD_MAX}}" step="500" value="{{USD}}"></div>
+          <p class="note" style="margin:0">بازار امروز: ۱۸ عیار <span class="num">24.59</span> میلیون، حدود 0٫1٪ بالای ارزش نظری با اونس ۳,۷۹۶ و دلار ۲۶۸,۴۰۰ (محاسبه ما). سکه امامی حدود 4٫9٪ بالای ارزش ذاتی.</p>
+        </div>
+        <div class="out">
+          <div><div class="l">۱۸ عیار نظری</div><div class="v"><span class="num" id="o18"></span></div></div>
+          <div><div class="l">تغییر نسبت به بازار</div><div class="v"><span class="num" id="oChg"></span></div></div>
+          <div><div class="l">ارزش ذاتی سکه امامی</div><div class="v"><span class="num" id="oCoin"></span></div></div>
+          <div><div class="l">حباب سکه با این فرض</div><div class="v"><span class="num" id="oBub"></span></div></div>
+        </div>
+      </div>
+    </div><div class="panel" id="p-src" hidden><section><h2>منابع <small id="srcN"></small></h2><div class="box"><ol class="src" id="src"></ol></div></section></div><p class="foot">این برگه برای اطلاع‌رسانی است و توصیه سرمایه‌گذاری نیست. گرید منابع: A ناشر اصلی، B رسانه معتبر، C تجمیع‌کننده.</p></div><nav class="bnav" aria-label="بخش‌ها"><button data-t="p-home" aria-selected="true"><i>◉</i><span>بازار</span></button><button data-t="p-news" aria-selected="false"><i>✦</i><span>خبرها</span></button><button data-t="p-week" aria-selected="false"><i>▦</i><span>هفته پیش رو</span></button><button data-t="p-fc" aria-selected="false"><i>↗</i><span>پیش‌بینی‌ها</span></button><button data-t="p-gold" aria-selected="false"><i>◈</i><span>محرک طلا</span></button><button data-t="p-src" aria-selected="false"><i>≡</i><span>منابع</span></button></nav><script>const MAP={'p-risk':['p-news'],'p-bourse':['p-home','sec-bourse'],'p-metals':['p-home','sec-metals'],'p-kala':['p-home','sec-kala']};
+function show(t,anchor){const m=MAP[t];if(m){t=m[0];anchor=anchor||m[1];}document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t);document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+if(anchor){const e=document.getElementById(anchor);if(e)e.scrollIntoView({block:'start'});}else window.scrollTo(0,0);}
+document.querySelectorAll('[data-t]').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();show(e.dataset.t);}));
+const SRC=[
+ ["فلزات خاورمیانه (میمتالز) – عقب‌نشینی ۴ درصدی نرخ میلگرد در بورس کالا، معاملات ۲۰ آبان ۱۴۰۵ [B]","https://felezatkhavarmianeh.ir/fa/news/408209/"],
+ ["وانانیوز – قیمت تیرآهن یکشنبه ۲۴ آبان ۱۴۰۵؛ میانگین وزنی بورس کالا ۱۳۱٬۳۴۸ [C]","https://vananews.com/fa/news/670540/"],
+ ["وانانیوز – قیمت میلگرد یکشنبه ۲۴ آبان ۱۴۰۵؛ شمش بلوم ۱۹ آبان ۸۲٬۱۳۳ [C]","https://vananews.com/fa/news/670541/"],
+ ["خبرگزاری صداوسیما – عرضه ۵۰٬۷۸۴ تن محصولات زنجیره فولاد در بورس کالا (۲۳ آبان ۱۴۰۵) [B]","https://www.irib-news.ir/fa/news/5966206/"],
+ ["اندیشه معاصر – کاهش پیش‌دریافت خرید محصولات فولادی بورس کالا از ۱ آذر ۱۴۰۵ [C]","https://andishemoaser.ir/%D8%A8%D9%88%D8%B1%D8%B3-%DA%A9%D8%A7%D9%84%D8%A7-%D9%88-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D9%81%DB%8C%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B5-%DA%A9%D8%A7%D9%87%D8%B4-%D9%BE%DB%8C%D8%B4%D8%AF/"],
+ ["آفتاب‌نیوز – قیمت میلگرد و تیرآهن دوشنبه ۲۵ آبان ۱۴۰۵ [B]","https://aftabnews.ir/fa/news/1077849/"],
+ ["وانانیوز – قیمت تیرآهن شنبه ۲۳ آبان ۱۴۰۵؛ میانگین تیرآهن ۱۲ تا ۱۹ آبان −۱٫۸۷٪ (سایت آهن) [C]","https://vananews.com/fa/news/670455/"],
+ ["Westmetall – LME official prices and stocks, 13 Nov 2026 (3M 13,545; stocks 329,100) [B]","https://www.westmetall.com/en/markdaten.php"],
+ ["Business Recorder (Reuters) – Copper heads for fifth straight weekly drop, 13 Nov 2026 [B]","https://www.brecorder.com/news/40448766/copper-falls-heads-for-fifth-straight-weekly-drop-on-ai-rout"],
+ ["Mining Weekly (Reuters) – Iron ore, SGX December $91.3, 2 Nov 2026 [B]","https://www.miningweekly.com/article/iron-ore-rises-on-slower-than-expected-china-demand-fall-2026-11-02"],
+ ["Fundbase – حباب‌سنج صندوق‌های طلا (fundbase.ir/h)، دریافت ۲۳ آبان ۱۴۰۵ [C]","https://fundbase.ir/h"],
+ ["TGJU – آخرین معامله پنجشنبه ۲۱ آبان ۱۴۰۵: دلار ۲۶۶٬۹۰۰، ۱۸ عیار ۲۵٫۰۴ م، سکه ۲۵۳٫۹۷ م، مثقال ۱۰۸٫۴۶ م، حباب سکه ۷٫۷۵ م [C]","https://www.tgju.org/"],
+ ["Kitco – Weekly Gold Survey, 13 Nov 2026 (high 4,148.95 Mon; low 3,852.10 Thu) [B]","http://www.kitco.com/news/article/2026-11-13/wall-street-bears-abound-after-inflation-sours-fed-outlook-main-street"],
+ ["Trading Economics – Gold, 13 Nov 2026 (3,881.75; 1m −5.45%) [C]","https://tradingeconomics.com/commodity/gold"],
+ ["CBS News – October CPI +0.4% m/m, core +0.3%; FedWatch Dec hike 85% / 15% [B]","https://www.cbsnews.com/news/october-cpi-report-elevated-inflation/"],
+ ["Trading Economics – US 10-year yield, 13 Nov (5.15%) [C]","https://tradingeconomics.com/united-states/government-bond-yield"],
+ ["BullionVault – Gold makes worst losing run in 4 decades, 13 Nov [B]","https://www.bullionvault.com/gold-news/gold-price-news/gold-silver-price-week-111320261"],
+ ["Al Jazeera – Iran denies talks with US, Hormuz to stay shut until demands met, 11 Nov [B]","https://www.aljazeera.com/news/2026/11/11/iran-denies-talks-with-us-says-hormuz-will-stay-shut-until-demands-are-met"],
+ ["Al Jazeera – 'No war, no peace': can Iran break the deadlock?, 12 Nov [B]","https://www.aljazeera.com/news/2026/11/12/no-war-no-peace-can-iran-break-the-deadlock-with-the-us"],
+ ["Federal Reserve Board – FEDS Notes: Gold reserve relocations, 9 Nov 2026 [A]","https://www.federalreserve.gov/econres/notes/feds-notes/gold-reserve-relocations-are-they-always-bad-news-for-u-s-dollar-reserves-20261109.html"],
+ ["WGC (Metals Focus) – Gold miners remain resilient despite tighter margins in Q2'26, 10 Nov [A]","https://www.gold.org/goldhub/gold-focus/2026/11/gold-miners-remain-resilient-despite-tighter-margins-q226"],
+ ["WGC – Weekly Markets Monitor: Surprise, surprise, 9 Nov 2026 [A]","https://www.gold.org/goldhub/gold-focus/2026/11/weekly-markets-monitor-surprise-surprise"],
+ ["Trading Economics – Brent, 13 Nov (~96) [C]","https://tradingeconomics.com/commodity/brent-crude-oil"],
+ ["شهرآرانیوز – تیتر: ورود ۱۲۴ میلیارد تومان پول به صندوق‌های نقره و طلا (۱۱ آبان) [C، فقط تیتر]","https://shahraranews.ir/fa/news/456843"],
+ ["طلا.آی‌آر – تیتر: خروج ۵۶۲ میلیارد تومان پول حقیقی از صندوق‌های طلا [C، فقط تیتر]","https://www.tala.ir/news/detail/212723"],
+ ["اقتصاد معاصر – تیتر: ۸۵ همت پول حقیقی از ابتدای سال جذب صندوق‌های طلا [C، فقط تیتر]","https://eghtesademoaser.ir/fa/news/65373"],
+ ["RoboForex – XAUUSD weekly forecast 16–20 Nov 2026 [C]","https://roboforex.com/beginners/analytics/forex-forecast/gold/xau-usd-gold-weekly-forecast-2026-11-13/"],
+ ["OMFIF – Holding power: gold working group report launch, 19 Nov 2026 [A]","https://www.omfif.org/gold-working-group-report-launch-2026/"],
+ ["داشبورد طلا جامع – اجماع وزنی بر اساس دقت، ۲۳ آبان ۱۴۰۵ [برآورد]","{{GOLD_URL}}"],
+ ["Investing.com via Yahoo Finance – Goldman lowers year-end gold forecast to $4,150 (2027 $4,800), 6 Nov [B]","https://uk.finance.yahoo.com/news/goldman-lowers-end-gold-price-082410739.html"],
+ ["World Bank – Commodity Markets Outlook, October 2026: forecast table [A]","https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/related/CMO-October-2026-Forecasts.pdf"],
+ ["SMM (via GoldInvest) – Metals Focus: gold avg $4,600 in 2026, $5,330 in 2027, 21–23 Oct [B]","https://news.metal.com/newscontent/104175277-gold-at-usd-6000-silver-at-usd-90-metals-focus-remains-bullish-for-2027"],
+ ["TheStreet – HSBC revises 2026 gold forecast: avg $4,490, 2027 $4,825, 4 Oct [B]","https://www.thestreet.com/investing/hsbc-gold-outlook-2026"],
+ ["Kitco – TD Securities: $4,200 this year, $5,350 Q3 2027, 31 Aug [B]","http://www.kitco.com/news/article/2026-08-31/feds-hawkishness-will-drive-gold-price-toward-4200oz-year-5350-q3-2027"],
+ ["Kitco – OMFIF: central banks see $5,000–6,000 gold, 30 Jun [B]","https://www.kitco.com/news/article/2026-06-30/central-banks-see-gold-prices-trading-between-5000-and-6000-12-months-omfif"],
+ ["اقتصادنیوز – پیش‌بینی ۵ کارشناس از آینده بازارها (۵ مهر ۱۴۰۵) [B]","https://www.eghtesadnews.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A8%D9%88%D8%B1%D8%B3-38/808767-%D9%BE%DB%8C%D8%B4-%D8%A8%DB%8C%D9%86%DB%8C-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3-%D8%A7%D8%B2-%D8%A2%DB%8C%D9%86%D8%AF%D9%87-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%D9%87%D8%A7-%D8%B3%D9%82%D9%81-%D9%82%DB%8C%D9%85%D8%AA-%D8%B7%D9%84%D8%A7-%D8%AF%D8%B1-%D8%B3%D8%A7%D9%84-%DA%A9%D8%AC%D8%A7%D8%B3%D8%AA-%D8%AF%D9%84%D8%A7%D8%B1-%D8%AE%D9%88%D8%AF%D8%B1%D9%88-%D8%B1%D8%A7-%DA%AF%D8%B1%D8%A7%D9%86-%D8%AA%D8%B1-%D9%85%DB%8C-%DA%A9%D9%86%D8%AF-%D9%86%D9%82%D8%AF%DB%8C%D9%86%DA%AF%DB%8C-%D8%A8%D9%87-%D8%B3%D9%85%D8%AA-%D8%A8%D9%88%D8%B1%D8%B3-%D9%85%DB%8C-%D8%B1%D9%88%D8%AF"],
+ ["اقتصاد۲۴ – پیش‌بینی بازارها در پاییز ۱۴۰۵ [B]","https://eghtesaad24.ir/fa/news/380791"],
+ ["IMF – Regional Economic Outlook: Middle East and Central Asia, October 2026 [A]","https://www.imf.org/-/media/files/publications/reo/mcd-cca/2026/english/text.pdf"],
+ ["Amwaj.media – Khajehpour: Iran's post-war economy, three scenarios (Sep 2026) [B]","https://amwaj.media/en/article/irans-post-war-economy-three-scenarios-for-the-next-12-months"],
+ ["Al Jazeera – Did Democrats save Pete Hegseth from impeachment? (House refers articles 211–204), 11 Nov 2026 [B]","https://www.aljazeera.com/news/2026/11/11/did-democrats-save-pete-hegseth-from-impeachment"],
+ ["Al Jazeera – Can Democrats stop Iran war, reverse Trump's tariffs after midterms win?, 4 Nov 2026 [B]","https://aljazeera.com/news/2026/11/4/tariffs-to-iran-war-can-democrats-reverse-trump-policy-with-midterms-win"],
+ ["Newsquawk – Daily European Opening News, 17 Nov 2026 (Trump, Vance, IRGC on Hormuz) [B]","https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---17th-november-2026"],
+ ["Business Recorder – Oil slips as recovering Mideast exports blunt Gulf tensions, 17 Nov 2026 (Brent $91.66) [B]","https://www.brecorder.com/news/40449308/oil-slips-as-recovering-mideast-exports-blunt-gulf-tensions"],
+ ["Gulf News – US/Israel-Iran war: what UAE residents need to know today, 17 Nov 2026 [B]","https://gulfnews.com/uae/usisrael-iran-war-what-uae-residents-need-to-know-today-nov-17-2026-1.500750084"],
+ ["رکنا – قیمت طلا، سکه و دلار دوشنبه ۲ آذر ۱۴۰۵؛ فروش دلار ۲۶۸٬۴۰۰ [B]","https://www.rokna.net/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%DB%8C-65/1267495-%D9%82%DB%8C%D9%85%D8%AA-%D8%B7%D9%84%D8%A7-%D8%B3%DA%A9%D9%87-%D8%AF%D9%84%D8%A7%D8%B1-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%DA%86%D9%87%D8%A7%D8%B1%D8%B4%D9%86%D8%A8%D9%87-%D8%A2%D8%A8%D8%A7%D9%86-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%B7%D9%84%D8%A7-%D8%A7%D8%B1%D8%B2-%D8%AF%D8%B1-%D9%85%D8%B3%DB%8C%D8%B1-%D9%86%D8%B2%D9%88%D9%84%DB%8C"],
+ ["خبرآنلاین – قیمت دلار در بازگشایی ۲ آذر ۱۴۰۵: ۲۶۶٬۹۰۰ (−۱٬۸۰۵) [B]","https://www.khabaronline.ir/news/2303665/"],
+ ["اقتصادنیوز – پیش‌بینی ۲۷ آبان؛ دلار سه‌شنبه ۲۶۷٬۷۱۰ بسته شد [B]","https://www.eghtesadnews.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B7%D9%84%D8%A7-%D8%A7%D8%B1%D8%B2-40/817722-%D9%BE%DB%8C%D8%B4-%D8%A8%DB%8C%D9%86%DB%8C-%D9%82%DB%8C%D9%85%D8%AA-%D8%B7%D9%84%D8%A7-%D8%AF%D9%84%D8%A7%D8%B1-%D8%B3%DA%A9%D9%87-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%DA%86%D9%87%D8%A7%D8%B1%D8%B4%D9%86%D8%A8%D9%87-%D8%A2%D8%A8%D8%A7%D9%86-%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D8%A7%D8%AA-%D9%BE%DB%8C%DA%86%DB%8C%D8%AF%D9%87-%D8%AA%D8%B1-%D8%B4%D8%AF-%D8%B3%D9%87-%D9%85%D8%B1%D8%B2-%D8%AD%D8%B3%D8%A7%D8%B3-%D9%82%DB%8C%D9%85%D8%AA%DB%8C-%D8%AF%D8%B1-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%D9%87%D8%A7"],
+ ["خبرگزاری صداوسیما – قیمت فروش حواله دلار ۲ آذر ۱۴۰۵: ۱۹۳٬۲۴۶ [B]","https://www.irib-news.ir/fa/news/5969799/"],
+ ["آفتاب‌نیوز – قیمت طلا و سکه ۲ آذر ۱۴۰۵ (۱۸ عیار ۲۴٬۵۹۰٬۳۰۰؛ سکه امامی ۲۵۱٬۵۰۰٬۰۰۰) [B]","https://aftabnews.ir/fa/news/1078274/"],
+ ["دنیای اقتصاد – قیمت طلا و سکه ۲ آذر ۱۴۰۵ (مثقال ۱۰۶٬۵۲۰٬۰۰۰؛ نیم‌سکه ۱۳۱٬۵۰۰٬۰۰۰) [B]","https://donya-e-eqtesad.com/%D8%A8%D8%AE%D8%B4-%D8%B3%D8%A7%DB%8C%D8%AA-%D8%AE%D9%88%D8%A7%D9%86-62/4309183"],
+ ["نور نیوز – حباب سکه امامی ۲۷ آبان: ۸٬۶۰۱٬۰۰۰ تومان [C]","https://nournews.ir/fa/news/363072"],
+ ["شیعه‌نیوز – جدول طلا و سکه ۲۷ آبان؛ حباب امامی ۶۶٬۱۳۰٬۰۰۰ ریال [C]","https://www.shia-news.com/fa/news/328825"],
+ ["ارزدیجیتال – طلا و سکه ۲ آذر ۱۴۰۵؛ اونس ۳٬۷۹۲ (−۲٫۵٪) [C]","https://arzdigital.com/breaking/4442148/"],
+ ["Business Recorder (Reuters) – Gold slides to over one-year low on firm dollar, US rate outlook, 18 Nov 2026 ($3,796.37) [B]","https://www.brecorder.com/news/40449503/gold-slides-to-over-one-year-low-on-firm-dollar-us-rate-outlook"],
+ ["Mitrade – Gold price analysis, 18 Nov 2026 (December Fed hike 94%) [C]","https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-fed-hike-fomc-hormuz"],
+ ["سرمایه و بورس – بورس امروز در دو مسیر متفاوت، ۲۶ آبان؛ شاخص ۸٬۴۹۷٬۴۹۹ (−۱۶٬۱۶۷)، خروج ۱٬۹۲۱ میلیارد تومان [C]","https://sarmayevabourse.ir/27585/"],
+ ["وانانیوز – پیش‌بینی بورس چهارشنبه ۲۷ آبان؛ خروج حقیقی ۱٫۶ تا ۱٫۸ همت [C]","https://vananews.com/fa/news/670712/"],
+ ["اقتصادنیوز (به نقل دنیای اقتصاد) – بورس دوپاره شد؛ هم‌وزن +۰٫۵۴٪، خروج حدود ۱٫۷ همت [B]","https://www.eghtesadnews.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A8%D9%88%D8%B1%D8%B3-38/817726-%D8%A8%D9%88%D8%B1%D8%B3-%D8%AF%D9%88%D9%BE%D8%A7%D8%B1%D9%87-%D8%B4%D8%AF-%D8%B1%D9%81%D8%AA-%D8%A8%D8%B1%DA%AF%D8%B4%D8%AA-%D9%BE%D9%88%D9%84-%D8%A8%D9%87-%D8%AA%D8%A7%D9%84%D8%A7%D8%B1-%D8%B4%DB%8C%D8%B4%D9%87-%D8%A7%DB%8C"],
+ ["Business Recorder (Reuters) – Oil prices fall as higher US crude stocks temper supply risks, 18 Nov 2026 (Brent $92.98) [B]","https://www.brecorder.com/news/40449497/oil-prices-fall-as-higher-us-crude-stocks-temper-supply-risks"],
+ ["FXEmpire – Oil forecast, 18 Nov 2026 (Brent ~92.98, WTI ~85.45; API crude +5.28 mn bbl) [C]","https://www.fxempire.com/forecasts/article/natural-gas-and-oil-forecast-us-stock-build-weighs-as-us-iran-strikes-cap-losses-can-wti-hold-82-67-1645337"],
+ ["Straits Daily Brief – Strait of Hormuz, 18 Nov 2026 (third tanker claim; PortWatch 2 transits on 15 Nov) [C]","https://straits.live/briefs/2026-11-23"],
+ ["BLS – Employment Situation, October 2026 (+165,000؛ بیکاری ۴٫۱٪؛ ۶ نوامبر) [A]","https://www.bls.gov/news.release/empsit.nr0.htm"],
+ ["Forex Factory – US Non-Farm Employment Change (دستمزد ساعتی +۰٫۴٪ ماهانه، +۳٫۱٪ سالانه) [C]","https://www.forexfactory.com/calendar/66-us-non-farm-employment-change"],
+ ["Trading Economics – US Michigan inflation expectations, Nov 2026 prelim: ۱ ساله ۴٫۳٪، ۵ ساله ۳٫۴٪ [C]","https://tradingeconomics.com/united-states/michigan-inflation-expectations"],
+ ["گزارش بورس – بورس امروز ۱ آذر ۱۴۰۵؛ خروج ۱٫۸ همت؛ تابان ۶۸۶ میلیارد خروج، فملی بیشترین اثر مثبت [C]","https://gozareshebourse.ir/%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%A8%D9%88%D8%B1%D8%B3-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D8%B3%D9%87%D8%B4%D9%86%D8%A8%D9%87-%DB%B2%DB%B6-%D8%A2%D8%A8%D8%A7%D9%86-%DB%B1%DB%B4%DB%B0%DB%B5/"],
+ ["نبض قیمت – قیمت سهام شرکت‌های معدنی ۱ آذر ۱۴۰۵ (کگل ۴۰۸ −۱٫۶۹٪؛ فزر ۳۱٬۴۳۰ +۲٫۹۱٪) [C]","https://nabzgheymat.ir/%D9%82%DB%8C%D9%85%D8%AA-%D8%B3%D9%87%D8%A7%D9%85-%D8%B4%D8%B1%DA%A9%D8%AA%D9%87%D8%A7%DB%8C-%D9%85%D8%B9%D8%AF%D9%86%DB%8C-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%DB%B2%DB%B6-%D8%A2%D8%A8%D8%A7/"],
+ ["قدس آنلاین – شاخص کل بورس یکشنبه ۱ آذر ۱۴۰۵؛ اثر نمادها (فملی، فولاد، فارس، فزر) [B]","https://www.qudsonline.ir/news/1176133/%D8%B4%D8%A7%D8%AE%D8%B5-%DA%A9%D9%84-%D8%A8%D9%88%D8%B1%D8%B3-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D8%B3%D9%87-%D8%B4%D9%86%D8%A8%D9%87-%DB%B2%DB%B6-%D8%A2%D8%A8%D8%A7%D9%86-%DB%B1%DB%B4%DB%B0%DB%B5-%D8%B4%D8%A7%D8%AE%D8%B5-%DA%A9%D9%84-%D8%B9%D9%82%D8%A8-%D9%86%D8%B4%D8%B3%D8%AA-%D9%87%D9%85-%D9%88%D8%B2%D9%86"],
+];
+document.getElementById('src').innerHTML=SRC.map(([t,h])=>'<li><a href="'+h+'" target="_blank" rel="noopener">'+t+'</a></li>').join('');document.getElementById('srcN').textContent=SRC.length+' منبع';
+
+const M={oz:{{OZ}},usd:{{USD}},g18:{{G18}},coin:{{COIN}}};
+const nf=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});const sgn=(v,d=1)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);const pc=(a,b)=>(a/b-1)*100;
+/* calculator */
+(function(){const oz=document.getElementById("inOz"),u=document.getElementById("inUsd");
+ function upd(){const o=+oz.value,d=+u.value,g24=o*d/31.1035,g18=g24*.75,coin=g24*7.3197,ch=pc(g18,M.g18),bub=pc(M.coin,coin);
+  document.getElementById("vOz").textContent="$"+nf(o);document.getElementById("vUsd").textContent=nf(d);
+  document.getElementById("o18").textContent=nf(g18/1e6,2)+"M";document.getElementById("oCoin").textContent=nf(coin/1e6,1)+"M";
+  const e=document.getElementById("oChg");e.textContent=sgn(ch)+"%";e.style.color=ch>=0?"var(--up)":"var(--down)";
+  document.getElementById("oBub").textContent=sgn(bub)+"%";}
+ oz.addEventListener("input",upd);u.addEventListener("input",upd);upd();})();
+
+
+(function(){// Engine
+  // موتور نسخه ۲: امتیازهای پیوسته (بدون مرز پله‌ای). مراکز و وزن‌ها دلخواه و تأییدنشده‌اند.
+  var W={lvl:1,chg:1,inf:1,dxy:1,geo:0.5};
+  var CEN={real:2.0,realW:0.8,chg:15,core:0.3,coreW:0.1,dxy:0.6};
+  function clamp(x,a,b){ return Math.max(a,Math.min(b,x)); }
+  function f1(x){ return (x>0?'+':'')+x.toFixed(1); }
+  function sReal(l,c){ return clamp(-W.lvl*Math.tanh((l-CEN.real)/CEN.realW)-W.chg*Math.tanh(c/CEN.chg),-2,2); }
+  function sInf(c,s){ var sg={hot:-0.7,inline:0,cool:0.7}[s]||0; return clamp(-W.inf*Math.tanh((c-CEN.core)/CEN.coreW)+sg,-2,2); }
+  function sDxy(v){ return -W.dxy*Math.tanh(v/CEN.dxy); }
+  function sGeo(v){ return W.geo*({high:2,medium:1,low:0}[v]||0); }
+  function lab(s){ if(s<=-1)return{t:'فشار قوی',c:'#d92d20'}; if(s<=-0.35)return{t:'فشار ملایم',c:'#d92d20'}; if(s<0.35)return{t:'خنثی',c:'#4a5568'}; if(s<1)return{t:'حمایت ملایم',c:'#0d9f4f'}; return{t:'حمایت قوی',c:'#0d9f4f'}; }
+  function tlab(sum){ if(sum<=-2.5)return{t:'فشار قوی روی طلا',s:'عوامل منفی غالب',c:'#d92d20'}; if(sum<=-0.5)return{t:'فشار ملایم روی طلا',s:'تمایل نزولی خفیف',c:'#d92d20'}; if(sum<0.5)return{t:'خنثی',s:'عوامل متعادل',c:'#4a5568'}; if(sum<2.5)return{t:'حمایت ملایم از طلا',s:'تمایل صعودی خفیف',c:'#0d9f4f'}; return{t:'حمایت قوی از طلا',s:'عوامل مثبت غالب',c:'#0d9f4f'}; }
+  function nearEdge(sum){ return [-2.5,-0.5,0.5,2.5].some(function(e){ return Math.abs(sum-e)<0.25; }); }
+  function run(){
+    function nv(id){var e=document.getElementById(id);return (!e||e.value==='')?NaN:+e.value;}
+    var real=nv('kyReal');
+    var chg=nv('kyChg');
+    var core=nv('kyCore');
+    var sur=(document.getElementById('kySur')||{}).value||'inline';
+    var dxy=nv('kyDxy');
+    if([real,chg,core,dxy].some(isNaN)){ var lb0=document.getElementById('kyLbl'); if(lb0){lb0.textContent='ورودی ناقص';lb0.style.color='#4a5568';} var s0=document.getElementById('kySub'); if(s0) s0.textContent='همه فیلدهای عددی را پر کنید'; var e0=document.getElementById('kySum'); if(e0) e0.textContent='—'; var g0=document.getElementById('kyScores'); if(g0) g0.innerHTML=''; return; }
+    var geo=(document.getElementById('kyGeo')||{}).value||'medium';
+    var items=[
+      {n:'بازده واقعی',s:sReal(real,chg),d:real+'٪ · '+chg+'bp'},
+      {n:'تورم / Core',s:sInf(core,sur),d:'Core '+core+'٪'},
+      {n:'دلار (DXY)',s:sDxy(dxy),d:(dxy>=0?'+':'')+dxy+'٪'},
+      {n:'ریسک ژئوپلیتیک',s:sGeo(geo),d:geo==='high'?'بالا':geo==='medium'?'متوسط':'پایین'}
+    ];
+    var grid=document.getElementById('kyScores');
+    if(grid) grid.innerHTML=items.map(function(i){ var l=lab(i.s); return '<div class="k-scard"><div style="font-size:11.5px;opacity:.8">'+i.n+'</div><div class="s" style="color:'+l.c+'">'+f1(i.s)+'</div><div style="font-size:11px;opacity:.75">'+l.t+' · '+i.d+'</div></div>'; }).join('');
+    var sum=items.reduce(function(a,b){return a+b.s;},0);
+    var tl=tlab(sum);
+    var el=document.getElementById('kySum'); if(el){ el.textContent=f1(sum); el.style.color=tl.c; }
+    var lb=document.getElementById('kyLbl'); if(lb){ lb.textContent=tl.t; lb.style.color=tl.c; }
+    var sb=document.getElementById('kySub'); if(sb) sb.textContent=tl.s+(nearEdge(sum)?' · نزدیک مرز دسته‌بندی':'');
+  }
+  var btn=document.getElementById('kyCalc'); if(btn) btn.onclick=run;
+  run();
+})();
+(function(){const i=document.getElementById('kSearch');function norm(x){return(x||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>String.fromCharCode(d.charCodeAt(0)-1728)).toLowerCase()}
+i.addEventListener('keydown',e=>{if(e.key!=='Enter')return;document.querySelectorAll('.k-hit').forEach(x=>x.classList.remove('k-hit'));const q=norm(i.value.trim());if(!q)return;
+for(const p of document.querySelectorAll('.panel')){const h=[...p.querySelectorAll('h2,h3,p,li,td,th,.card,.nw')].find(x=>norm(x.textContent).includes(q));if(h){show(p.id);h.classList.add('k-hit');h.scrollIntoView({block:'center'});return}}});})();(function(){const lis=[...document.querySelectorAll('#src li')];
+function lk(){document.querySelectorAll('sup.r').forEach(x=>{if(x.querySelector('a'))return;x.innerHTML=x.textContent.replace(/\[(\d+)\]/g,(m,n)=>'<a href="#" class="rl" data-n="'+n+'">['+n+']</a>')})}
+lk();document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',lk));
+document.addEventListener('click',e=>{const a=e.target.closest('.rl');if(!a)return;e.preventDefault();show('p-src');const li=lis[a.dataset.n-1];if(li){document.querySelectorAll('.k-hit').forEach(x=>x.classList.remove('k-hit'));li.classList.add('k-hit');li.scrollIntoView({block:'center'})}});
+['p-home','p-week','p-fc','p-gold'].forEach(id=>{const p=document.getElementById(id);if(!p)return;const ns=[...new Set([...p.querySelectorAll('sup.r')].flatMap(x=>x.textContent.match(/\d+/g)||[]))].map(Number).sort((a,b)=>a-b).filter(n=>lis[n-1]);
+if(!ns.length)return;const d=document.createElement('details');d.className='box srcbox';d.open=['p-risk','p-week','p-fc'].includes(id);d.innerHTML='<summary><b>منابع این بخش ('+ns.length+')</b></summary><ol class="src" style="columns:1">'+ns.map(n=>'<li value="'+n+'">'+lis[n-1].innerHTML+'</li>').join('')+'</ol>';p.appendChild(d)});})();
+(function(){var t0=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-t0>600000)location.reload()});})();
+document.addEventListener("click", e => {
+ const sector = e.target.closest("button[data-sector]");
+ if (sector) {
+   document.querySelectorAll("button[data-sector]").forEach(b => b.setAttribute("aria-pressed", String(b===sector)));
+   document.querySelectorAll("[data-stock-panel]").forEach(p => p.hidden = p.dataset.stockPanel!==sector.dataset.sector);
+   return;
+ }
+ const button = e.target.closest("button[data-news-filter]");
+ if (!button) return;
+ const filter = button.dataset.newsFilter;
+ document.querySelectorAll("button[data-news-filter]").forEach(b => b.setAttribute("aria-pressed", String(b===button)));
+ let count = 0;
+ document.querySelectorAll(".ni").forEach(item => {
+   item.hidden = filter!=="all" && item.dataset.c!==filter && item.dataset.region!==filter;
+   if (!item.hidden) count++;
+ });
+ document.getElementById("news-empty").hidden = count>0;
+});
+</script><!-- live-addon --></body></html>

@@ -1,0 +1,64 @@
+{
+  "_help": "ورودی دستی. cards: کارت‌های غیرزنده (هر کدام as_of دارد و اگر قدیمی باشد تاریخش نمایش داده می‌شود). drivers: داده‌های آمریکا برای تب محرک‌های طلا. cpi_surprise: hot|inline|cool ؛ geo_risk: high|medium|low",
+  "date": "YYYY-MM-DD",
+  "fields": {},
+  "cards": {
+    "havale": {
+      "text": "193,246",
+      "trend": "flat",
+      "note": "",
+      "as_of": "2026-11-18",
+      "series": []
+    }
+  },
+  "drivers": {
+    "nfp": {
+      "value": 165,
+      "unit": "K",
+      "source": "BLS",
+      "as_of": "2026-11-06",
+      "note": "بیکاری ۴٫۱٪"
+    },
+    "cpi_m": {
+      "value": 0.4,
+      "unit": "%",
+      "source": "BLS",
+      "as_of": "2026-11-10",
+      "note": ""
+    },
+    "cpi_core_m": {
+      "value": 0.3,
+      "unit": "%",
+      "source": "BLS",
+      "as_of": "2026-11-10",
+      "note": "بالاتر از انتظار"
+    },
+    "mich_1y": {
+      "value": 4.3,
+      "unit": "%",
+      "source": "UMich",
+      "as_of": "2026-11-13",
+      "note": "مقدماتی"
+    },
+    "fed_hike_prob": {
+      "value": 94,
+      "unit": "%",
+      "source": "CME FedWatch",
+      "as_of": "2026-11-18",
+      "note": "دسامبر"
+    },
+    "us10y": {
+      "value": 5.15,
+      "unit": "%",
+      "source": "US Treasury",
+      "as_of": "2026-11-13",
+      "note": ""
+    },
+    "cpi_surprise": {
+      "value": "hot"
+    },
+    "geo_risk": {
+      "value": "medium"
+    }
+  }
+}

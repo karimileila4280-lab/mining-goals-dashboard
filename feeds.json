@@ -1,0 +1,100 @@
+{
+  "_help": "منابع خبر و تحلیل. هر مورد: name, url (RSS/Atom), cat = gold|mining|oil|market|think, grade = A|B|C. منبع تازه را همین‌جا اضافه کنید؛ آدرس خراب فقط رد می‌شود. گزارش اندیشکده‌ها (cat=think) تا ۷ روز با نشان «گزارش جدید» می‌آید.",
+  "feeds": [
+    {
+      "name": "McKinsey (جست‌وجوی خبر)",
+      "cat": "think",
+      "grade": "A",
+      "url": "https://news.google.com/rss/search?q=McKinsey+(mining+OR+metals+OR+gold+OR+copper+OR+energy)+report+when:21d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "اندیشکده‌ها: BCG / Wood Mackenzie / S&P Global / Deloitte",
+      "cat": "think",
+      "grade": "B",
+      "url": "https://news.google.com/rss/search?q=(%22Wood+Mackenzie%22+OR+%22S%26P+Global%22+OR+BCG+OR+Deloitte+OR+EY)+(mining+OR+gold+OR+copper+OR+metals)+outlook+when:21d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "World Gold Council",
+      "cat": "gold",
+      "grade": "A",
+      "url": "https://news.google.com/rss/search?q=%22World+Gold+Council%22+when:14d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "طلا (بانک‌ها و بازار)",
+      "cat": "gold",
+      "grade": "B",
+      "url": "https://news.google.com/rss/search?q=gold+price+forecast+(Goldman+OR+%22Standard+Chartered%22+OR+UBS+OR+LBMA)+when:7d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Mining.com",
+      "cat": "mining",
+      "grade": "B",
+      "url": "https://www.mining.com/feed/"
+    },
+    {
+      "name": "معدن: مس/آهن/لیتیوم",
+      "cat": "mining",
+      "grade": "B",
+      "url": "https://news.google.com/rss/search?q=(copper+OR+%22iron+ore%22+OR+lithium+OR+zinc)+price+mining+when:5d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "OilPrice.com",
+      "cat": "oil",
+      "grade": "B",
+      "url": "https://oilprice.com/rss/main"
+    },
+    {
+      "name": "EIA Today in Energy",
+      "cat": "oil",
+      "grade": "A",
+      "url": "https://www.eia.gov/rss/todayinenergy.xml"
+    },
+    {
+      "name": "نفت: اوپک و آژانس انرژی",
+      "cat": "oil",
+      "grade": "B",
+      "url": "https://news.google.com/rss/search?q=(OPEC+OR+IEA)+oil+outlook+when:7d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Federal Reserve",
+      "cat": "market",
+      "grade": "A",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml"
+    },
+    {
+      "name": "بازار: دلار و نرخ بهره",
+      "cat": "market",
+      "grade": "B",
+      "url": "https://news.google.com/rss/search?q=(Fed+rate+OR+dollar+index+OR+%22US+inflation%22)+when:3d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "اخبار طلا (فارسی)",
+      "cat": "gold",
+      "grade": "B",
+      "lang": "fa",
+      "url": "https://news.google.com/rss/search?q=%D9%82%DB%8C%D9%85%D8%AA+%D8%B7%D9%84%D8%A7+%D8%A7%D9%86%D8%B3+when:2d&hl=fa&gl=IR&ceid=IR:fa"
+    },
+    {
+      "name": "اخبار معدن (فارسی)",
+      "cat": "mining",
+      "grade": "B",
+      "lang": "fa",
+      "url": "https://news.google.com/rss/search?q=%D9%85%D8%B9%D8%AF%D9%86+%D8%A7%DB%8C%D9%85%DB%8C%D8%AF%D8%B1%D9%88+OR+%D9%85%D8%B3+OR+%D8%B3%D9%86%DA%AF+%D8%A2%D9%87%D9%86+when:3d&hl=fa&gl=IR&ceid=IR:fa"
+    },
+    {
+      "name": "اخبار نفت (فارسی)",
+      "cat": "oil",
+      "grade": "B",
+      "lang": "fa",
+      "url": "https://news.google.com/rss/search?q=%D9%86%D9%81%D8%AA+%D8%A8%D8%B1%D9%86%D8%AA+when:2d&hl=fa&gl=IR&ceid=IR:fa"
+    },
+    {
+      "name": "ایران و بازار ارز",
+      "cat": "market",
+      "region": "iran",
+      "lang": "fa",
+      "grade": "C",
+      "url": "https://news.google.com/rss/search?q=%D8%AF%D9%84%D8%A7%D8%B1+%D8%A7%DB%8C%D8%B1%D8%A7%D9%86+when:5d&hl=fa&gl=IR&ceid=IR:fa"
+    }
+  ]
+}

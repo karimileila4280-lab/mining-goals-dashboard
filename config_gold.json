@@ -1,0 +1,78 @@
+{
+  "_راهنما": "تنظیمات اجرای هفتگی. نمادها را فقط اگر منبعی از کار افتاد عوض کنید.",
+  "gold": {
+    "stooq": "xauusd",
+    "yahoo": "GC=F"
+  },
+  "markets": {
+    "silver": {
+      "stooq": "xagusd",
+      "yahoo": "SI=F",
+      "dec": 2
+    },
+    "brent": {
+      "yahoo": "BZ=F",
+      "dec": 1
+    },
+    "wti": {
+      "yahoo": "CL=F",
+      "dec": 1
+    },
+    "dxy": {
+      "yahoo": "DX-Y.NYB",
+      "dec": 2
+    },
+    "dgs10": {
+      "fred": "DGS10"
+    },
+    "dfii10": {
+      "fred": "DFII10"
+    }
+  },
+  "tgju": {
+    "url": "https://call1.tgju.org/ajax.json",
+    "keys": {
+      "usd": "price_dollar_rl",
+      "g18": "geram18",
+      "coin": "sekee",
+      "mq": "mesghal"
+    }
+  },
+  "claude": {
+    "enabled": true,
+    "command": "claude",
+    "model": "",
+    "allowed_tools": "WebSearch WebFetch Read Edit Write Glob Grep Bash(python:*) Bash(py:*)",
+    "timeout_min": 45,
+    "ime_timeout_min": 8
+  },
+  "browser_check": true,
+  "publish_dirs": [],
+  "publish_filename": "index.html",
+  "gold_dashboard_url": "https://claude.ai/artifact/CwxVikYk4y2qepSntJd77W",
+  "deploy": {
+    "_راهنما": "git_repo_dir: پوشهٔ مخزن سایت (Cloudflare Pages/GitHub Pages). extra_files: داشبورد طلا. site_url و telegram اختیاری‌اند.",
+    "git_repo_dir": "",
+    "site_url": "",
+    "extra_files": [
+      {
+        "src": "C:\\gold-dashboard\\output\\index.html",
+        "dst": "gold/index.html"
+      }
+    ],
+    "telegram": {
+      "token": "",
+      "chat_id": ""
+    }
+  },
+  "ime_enabled": true,
+  "steel": {
+    "telegram_channel": "kanicosteel"
+  },
+  "news": {
+    "dashboard_json": "data/gold-dashboard.json",
+    "translate": false,
+    "max_items": 40,
+    "max_age_days": 14
+  }
+}
